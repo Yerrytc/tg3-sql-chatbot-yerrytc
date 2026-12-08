@@ -1,0 +1,14 @@
+{
+  "name": "tg3-sql-chatbot-yerrytc",
+  "version": "1.0.0",
+  "description": "Chatbot que consulta y modifica una base SQLite con lenguaje natural",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node servidor.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  }
+}

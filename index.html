@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca en conversación</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="titulo">
+      <h1>Biblioteca en conversación</h1>
+      <p>Consulta y modifica una base de datos SQL escribiendo frases normales</p>
+    </div>
+    <div class="acciones">
+      <a class="enlace" href="https://github.com/Yerrytc/tg3-sql-chatbot-yerrytc" target="_blank" rel="noopener">Código en GitHub</a>
+      <button id="reiniciar" class="secundario" type="button">Reiniciar datos</button>
+    </div>
+  </header>
+
+  <main class="rejilla">
+    <section class="chat" aria-label="Chat con el bibliotecario">
+      <div id="mensajes" class="mensajes" aria-live="polite"></div>
+      <div id="sugerencias" class="sugerencias"></div>
+      <form id="formulario" class="formulario" autocomplete="off">
+        <input id="entrada" type="text" placeholder="Escribe una pregunta o una orden…" aria-label="Mensaje" required>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <aside class="datos" aria-label="Estado de la base de datos">
+      <div class="pestanas" id="pestanas" role="tablist">
+        <button type="button" role="tab" data-tabla="libros" class="activa">Libros</button>
+        <button type="button" role="tab" data-tabla="socios">Socios</button>
+        <button type="button" role="tab" data-tabla="prestamos">Préstamos</button>
+        <button type="button" role="tab" data-tabla="esquema">Esquema</button>
+      </div>
+      <div id="panel" class="panel"></div>
+      <p class="pie">Base SQLite guardada en este navegador. Se actualiza con cada orden.</p>
+    </aside>
+  </main>
+
+  <script src="vendor/sql-wasm.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
