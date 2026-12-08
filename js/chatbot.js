@@ -455,7 +455,7 @@ function agregar(c) {
   );
 }
 
-const COLUMNAS_LIBRO = 'id, titulo, autor, genero, anio, ejemplares, disponibles';
+const COLUMNAS_LIBRO = 'titulo, autor, genero, anio, ejemplares AS total, disponibles AS libres';
 const SELECT_PRESTAMOS = `SELECT p.id, l.titulo, s.nombre AS socio, p.fecha, p.fecha_devolucion,
   CASE p.devuelto WHEN 1 THEN 'devuelto' ELSE 'pendiente' END AS estado
   FROM prestamos p JOIN libros l ON l.id = p.libro_id JOIN socios s ON s.id = p.socio_id`;
@@ -548,7 +548,7 @@ function consultar(c) {
       c,
       `SELECT ${COLUMNAS_LIBRO} FROM libros WHERE anio IS NOT NULL ORDER BY anio ${antiguo ? 'ASC' : 'DESC'} LIMIT 1`,
       [],
-      (t) => `El libro más ${antiguo ? 'antiguo' : 'reciente'} es «${t.filas[0][1]}» (${t.filas[0][4]}).`
+      (t) => `El libro más ${antiguo ? 'antiguo' : 'reciente'} es «${t.filas[0][0]}» (${t.filas[0][3]}).`
     );
   }
 

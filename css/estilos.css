@@ -72,7 +72,7 @@ button.secundario {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 18px;
   padding: 18px 28px 22px;
 }
@@ -97,7 +97,7 @@ button.secundario {
 }
 
 .burbuja {
-  max-width: 92%;
+  max-width: 97%;
   padding: 10px 14px;
   border-radius: 14px;
   line-height: 1.45;
@@ -127,7 +127,7 @@ button.secundario {
 
 .tabla-resultado {
   margin-top: 10px;
-  max-height: 230px;
+  max-height: 210px;
   overflow: auto;
   border: 1px solid var(--borde);
   border-radius: 8px;
@@ -146,6 +146,10 @@ th {
   font-weight: 600;
   color: #4a3f31;
 }
+
+.tabla-resultado table { font-size: 12.5px; }
+
+.tabla-resultado th, .tabla-resultado td { padding: 5px 8px; }
 
 tbody tr:nth-child(even) td { background: #fbf8f0; }
 
@@ -171,10 +175,11 @@ tbody tr:nth-child(even) td { background: #fbf8f0; }
 
 .sugerencias {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  padding: 10px 18px 0;
+  padding: 10px 18px 4px;
   border-top: 1px solid var(--borde);
+  overflow-x: auto;
 }
 
 .sugerencias button {
@@ -185,6 +190,8 @@ tbody tr:nth-child(even) td { background: #fbf8f0; }
   font-size: 12.5px;
   font-weight: 500;
   border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
 }
 
 .formulario { display: flex; gap: 10px; padding: 12px 18px 16px; }

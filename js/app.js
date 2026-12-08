@@ -52,7 +52,7 @@ function celda(valor, columna) {
   const td = document.createElement('td');
   if (valor === null || valor === undefined) td.textContent = '—';
   else td.textContent = valor;
-  if (columna === 'disponibles' && valor === 0) td.className = 'agotado';
+  if ((columna === 'disponibles' || columna === 'libres') && valor === 0) td.className = 'agotado';
   return td;
 }
 
@@ -83,7 +83,7 @@ function leer(sql) {
 }
 
 const CONSULTAS_PANEL = {
-  libros: 'SELECT id, titulo, autor, genero, anio, ejemplares, disponibles FROM libros ORDER BY titulo',
+  libros: 'SELECT titulo, autor, genero, anio, ejemplares AS total, disponibles AS libres FROM libros ORDER BY titulo',
   socios: 'SELECT id, nombre FROM socios ORDER BY nombre',
   prestamos: `SELECT p.id, l.titulo, s.nombre AS socio, p.fecha, p.fecha_devolucion,
     CASE p.devuelto WHEN 1 THEN 'devuelto' ELSE 'pendiente' END AS estado
@@ -143,7 +143,11 @@ function burbujaBot(respuesta) {
     div.appendChild(detalle);
   }
   mensajes.appendChild(div);
-  bajar();
+  if (div.offsetHeight > mensajes.clientHeight - 24) {
+    mensajes.scrollTop += div.getBoundingClientRect().top - mensajes.getBoundingClientRect().top - 10;
+  } else {
+    bajar();
+  }
 }
 
 function enviar(texto) {
