@@ -52,6 +52,7 @@ function celda(valor, columna) {
   const td = document.createElement('td');
   if (valor === null || valor === undefined) td.textContent = '—';
   else td.textContent = valor;
+  if (typeof valor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(valor)) td.className = 'fecha';
   if ((columna === 'disponibles' || columna === 'libres') && valor === 0) td.className = 'agotado';
   return td;
 }
@@ -85,7 +86,7 @@ function leer(sql) {
 const CONSULTAS_PANEL = {
   libros: 'SELECT titulo, autor, genero, anio, ejemplares AS total, disponibles AS libres FROM libros ORDER BY titulo',
   socios: 'SELECT id, nombre FROM socios ORDER BY nombre',
-  prestamos: `SELECT p.id, l.titulo, s.nombre AS socio, p.fecha, p.fecha_devolucion,
+  prestamos: `SELECT l.titulo, s.nombre AS socio, p.fecha, p.fecha_devolucion,
     CASE p.devuelto WHEN 1 THEN 'devuelto' ELSE 'pendiente' END AS estado
     FROM prestamos p JOIN libros l ON l.id = p.libro_id JOIN socios s ON s.id = p.socio_id
     ORDER BY p.id DESC`
